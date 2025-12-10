@@ -1,28 +1,36 @@
-# aesd-assignments
-This repo contains public starter source code, scripts, and documentation for Advanced Embedded Software Development (ECEN-5713) and Advanced Embedded Linux Development assignments University of Colorado, Boulder.
+# Assignment 2 – Cross-Compilation and C Writer Utility
+This project extends the previous assignment by introducing an ARM aarch64 cross-compilation workflow and replacing the shell-based writer.sh script with a C implementation.
 
-## Setting Up Git
+## Cross-Compilation Setup
 
-Use the instructions at [Setup Git](https://help.github.com/en/articles/set-up-git) to perform initial git setup steps. For AESD you will want to perform these steps inside your Linux host virtual or physical machine, since this is where you will be doing your development work.
+An aarch64 toolchain (aarch64-none-linux-gnu) was installed and configured.
+A validation file (assignment2/cross-compile.txt) documents the compiler version, configuration details, and sysroot path obtained using -v and -print-sysroot.
 
-## Setting up SSH keys
+## C Writer Utility
 
-See instructions in [Setting-up-SSH-Access-To-your-Repo](https://github.com/cu-ecen-aeld/aesd-assignments/wiki/Setting-up-SSH-Access-To-your-Repo) for details.
+A new writer application (finder-app/writer.c) was implemented to replace the shell script from Assignment 1.
+The program:
 
-## Specific Assignment Instructions
+- Writes a given text string to a specified file
 
-Some assignments require further setup to pull in example code or make other changes to your repository before starting.  In this case, see the github classroom assignment start instructions linked from the assignment document for details about how to use this repository.
+- Assumes the directory already exists
 
-## Testing
+- Uses syslog with the LOG_USER facility
 
-The basis of the automated test implementation for this repository comes from [https://github.com/cu-ecen-aeld/assignment-autotest/](https://github.com/cu-ecen-aeld/assignment-autotest/)
+  - Logs write actions with LOG_DEBUG
 
-The assignment-autotest directory contains scripts useful for automated testing  Use
-```
-git submodule update --init --recursive
-```
-to synchronize after cloning and before starting each assignment, as discussed in the assignment instructions.
+  - Logs unexpected errors with LOG_ERR
 
-As a part of the assignment instructions, you will setup your assignment repo to perform automated testing using github actions.  See [this page](https://github.com/cu-ecen-aeld/aesd-assignments/wiki/Setting-up-Github-Actions) for details.
+## Makefile with Cross-Compilation Support
 
-Note that the unit tests will fail on this repository, since assignments are not yet implemented.  That's your job :) 
+A Makefile was added to:
+
+- Build the writer utility natively by default
+
+- Support cross-compilation when CROSS_COMPILE=aarch64-none-linux-gnu- is provided
+
+- Include a clean target for removing build artifacts
+
+## Executable Type Verification
+
+The cross-compiled binary was analyzed using the file utility, and the output confirming the aarch64 executable type was saved in assignment2/fileresult.txt.
